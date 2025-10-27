@@ -1,0 +1,498 @@
+[20-Oct-2025 13:15:02 Asia/Seoul] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /www/mouse.webwork.kr/html/config/db.class.php:237
+Stack trace:
+#0 /www/mouse.webwork.kr/html/config/db.class.php(83): MeekroDB::queryHelper()
+#1 /www/mouse.webwork.kr/html/config/db.class.php(135): MeekroDB::query()
+#2 /www/mouse.webwork.kr/html/admin/ajax/add-user.php(62): MeekroDB::insert()
+#3 {main}
+  thrown in /www/mouse.webwork.kr/html/config/db.class.php on line 237
+[20-Oct-2025 14:31:05 Asia/Seoul] PHP Fatal error:  Uncaught Error: Call to undefined method MeekroDB::sql() in /www/mouse.webwork.kr/html/admin/ajax/add-user.php:101
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 101
+[20-Oct-2025 14:32:54 Asia/Seoul] PHP Fatal error:  Uncaught Error: Class "MeekroDB_Literal" not found in /www/mouse.webwork.kr/html/admin/ajax/add-user.php:101
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 101
+[20-Oct-2025 16:37:46 Asia/Seoul] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'mouselims.menu_items' doesn't exist in /www/mouse.webwork.kr/html/config/db.class.php:237
+Stack trace:
+#0 /www/mouse.webwork.kr/html/config/db.class.php(237): mysqli->query()
+#1 /www/mouse.webwork.kr/html/config/db.class.php(112): MeekroDB::queryHelper()
+#2 /www/mouse.webwork.kr/html/menu_manager.php(74): MeekroDB::queryAllRows()
+#3 {main}
+  thrown in /www/mouse.webwork.kr/html/config/db.class.php on line 237
+[20-Oct-2025 16:53:03 Asia/Seoul] PHP Warning:  require_once(config/database_meekro.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/config/menu_functions.php on line 7
+[20-Oct-2025 16:53:03 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required 'config/database_meekro.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/config/menu_functions.php:7
+Stack trace:
+#0 /www/mouse.webwork.kr/html/admin/menu-manager.php(11): require_once()
+#1 {main}
+  thrown in /www/mouse.webwork.kr/html/config/menu_functions.php on line 7
+[20-Oct-2025 16:53:03 Asia/Seoul] PHP Warning:  require_once(config/database_meekro.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/config/menu_functions.php on line 7
+[20-Oct-2025 16:53:03 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required 'config/database_meekro.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/config/menu_functions.php:7
+Stack trace:
+#0 /www/mouse.webwork.kr/html/admin/menu-manager.php(11): require_once()
+#1 {main}
+  thrown in /www/mouse.webwork.kr/html/config/menu_functions.php on line 7
+[20-Oct-2025 17:32:16 Asia/Seoul] PHP Fatal error:  Uncaught Error: Class "MeekroDB_Literal" not found in /www/mouse.webwork.kr/html/admin/ajax/add-user.php:101
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 101
+[20-Oct-2025 17:47:05 Asia/Seoul] PHP Warning:  Undefined variable $name in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 63
+[20-Oct-2025 17:47:05 Asia/Seoul] PHP Warning:  Undefined variable $email in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 64
+[20-Oct-2025 17:47:05 Asia/Seoul] PHP Warning:  Undefined variable $mobile_phone in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 65
+[20-Oct-2025 17:47:05 Asia/Seoul] PHP Warning:  Undefined variable $tel in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 66
+[20-Oct-2025 17:47:05 Asia/Seoul] PHP Warning:  Undefined variable $user_id in /www/mouse.webwork.kr/html/admin/ajax/add-user.php on line 67
+[21-Oct-2025 09:41:56 Asia/Seoul] PHP Fatal error:  Uncaught Error: Call to undefined function initMeekroDB() in /www/mouse.webwork.kr/html/auth/login.php:15
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/auth/login.php on line 15
+[21-Oct-2025 09:52:11 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:11 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:17 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:17 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:20 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:20 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:21 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:21 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:22 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:22 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:22 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:52:22 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:02 Asia/Seoul] 사용자 데이터 로드 오류: MeekroDB 클래스를 찾을 수 없습니다.
+[21-Oct-2025 09:53:02 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:02 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/user-management.php(112): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:02 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:02 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:06 Asia/Seoul] 사용자 데이터 로드 오류: MeekroDB 클래스를 찾을 수 없습니다.
+[21-Oct-2025 09:53:06 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:06 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/user-management.php(112): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:06 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:06 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:41 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:43 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:43 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:43 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:53:43 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:04 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:04 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:04 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:04 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:08 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:08 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:08 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:55:08 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:03 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:03 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:03 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:03 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:53 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:53 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:53 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:56:53 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:30 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:30 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:30 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:30 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:55 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:55 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:55 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 09:57:55 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:03:24 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:03:24 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:03:25 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:03:25 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:04 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:04 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:04 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:04 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:07 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:07 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:07 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:07 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:08 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:08 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:08 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:08 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:09 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:13 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:13 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:13 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:13 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:21 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:21 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:22 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:22 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:22 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:22 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:28 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:28 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:29 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:29 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:30 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:30 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:31 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:31 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:31 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:31 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:43 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:43 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:52 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:52 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:04:56 Asia/Seoul] PHP Fatal error:  Uncaught Error: Call to undefined function initMeekroDB() in /www/mouse.webwork.kr/html/auth/login.php:15
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/auth/login.php on line 15
+[21-Oct-2025 10:05:30 Asia/Seoul] PHP Fatal error:  Uncaught Error: Class "MeekroDB" not found in /www/mouse.webwork.kr/html/auth/login.php:69
+Stack trace:
+#0 {main}
+  thrown in /www/mouse.webwork.kr/html/auth/login.php on line 69
+[21-Oct-2025 10:05:45 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:05:45 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:44 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:44 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:44 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:44 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:45 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:45 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:45 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:45 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:47 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:47 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/admin/admin-dashboard.php(49): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:47 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:47 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:52 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:52 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:52 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:06:52 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:07:07 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:07:07 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:07:07 Asia/Seoul] PHP Warning:  require_once(../../config/menu_functions.php): Failed to open stream: No such file or directory in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8
+[21-Oct-2025 10:07:07 Asia/Seoul] PHP Fatal error:  Uncaught Error: Failed opening required '../../config/menu_functions.php' (include_path='.:/usr/share/php') in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php:8
+Stack trace:
+#0 /www/mouse.webwork.kr/html/partials/inc/menu.php(12): require_once()
+#1 /www/mouse.webwork.kr/html/index.php(25): include_once('...')
+#2 {main}
+  thrown in /www/mouse.webwork.kr/html/partials/inc/horizontal-nav.php on line 8

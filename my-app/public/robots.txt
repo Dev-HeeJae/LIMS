@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# 사이트맵 위치
+Sitemap: {{ url('/sitemap.xml') }}
+
+# 관리자 페이지 제외
+Disallow: /admin/
+Disallow: /storage/
+Disallow: /vendor/
+Disallow: /database/
+Disallow: /tests/
+Disallow: /bootstrap/cache/
+Disallow: /storage/logs/

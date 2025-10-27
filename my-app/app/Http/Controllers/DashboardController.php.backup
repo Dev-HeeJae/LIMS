@@ -1,0 +1,1305 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\Building;
+use App\Models\Room;
+use App\Models\Rack;
+use App\Models\Cage;
+use App\Models\Animal;
+use App\Models\Project;
+use App\Models\Message;
+use App\Http\Controllers\AuthController;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        // 사용자 역할에 따라 다른 대시보드 표시
+        if ($currentUser->role === 'ethics_manager') {
+            return view('ethics-manager-dashboard', [
+                'controller' => $this,
+                'currentUser' => $currentUser
+            ]);
+        }
+
+        if ($currentUser->role === 'cage_manager') {
+            return view('cage-dashboard', [
+                'controller' => $this,
+                'currentUser' => $currentUser
+            ]);
+        }
+
+        // 일반 사용자인 경우 일반 사용자용 케이지 관리 페이지 표시
+        if ($currentUser->role === 'user') {
+            return view('user-cage-management', [
+                'controller' => $this,
+                'currentUser' => $currentUser
+            ]);
+        }
+
+        // 시스템 현황 데이터 가져오기
+        $systemStats = $this->getSystemStats();
+
+        return view('dashboard', [
+            'controller' => $this,
+            'currentUser' => $currentUser,
+            'systemStats' => $systemStats
+        ]);
+    }
+
+    public function userManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('user-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function buildingManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('building-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function roomManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('room-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function teamManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('team-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function cageDistributionDashboard()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        // 케이지 배분 현황 데이터 가져오기
+        $cageDistributionData = $this->getCageDistributionData();
+
+        return view('cage-distribution-dashboard', [
+            'controller' => $this,
+            'currentUser' => $currentUser,
+            'cageDistributionData' => $cageDistributionData
+        ]);
+    }
+
+    public function iacucManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('iacuc-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function cageAllocation()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('cage-allocation', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function generalUserDashboard()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('general-user-dashboard', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function animalIntroductionWizard()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('animal-introduction-wizard', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function ethicsManagerDashboard()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('ethics-manager-dashboard', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function rackManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('rack-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function approvalNumberManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('approval-number-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function cageDistribution()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('cage-distribution', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function userCageManagement()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('user-cage-management', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function animalIntake()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('animal-intake', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function statisticsReports()
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return redirect()->route('login');
+        }
+
+        return view('statistics-reports', [
+            'controller' => $this,
+            'currentUser' => $currentUser
+        ]);
+    }
+
+    public function storeAnimalIntake(Request $request)
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return response()->json(['error' => '인증이 필요합니다.'], 401);
+        }
+
+        try {
+            $validatedData = $request->validate([
+                'cage_id' => 'required|exists:cages,id',
+                'name' => 'required|string|max:255',
+                'total_count' => 'nullable|integer|min:0',
+                'male_count' => 'nullable|integer|min:0',
+                'female_count' => 'nullable|integer|min:0',
+                'genotype' => 'nullable|string|max:255',
+                'dob' => 'nullable|date',
+                'memo' => 'nullable|string'
+            ]);
+
+            // 필수 규칙 검증
+            if (empty($validatedData['total_count']) && empty($validatedData['male_count']) && empty($validatedData['female_count'])) {
+                return response()->json(['error' => '총 숫자 또는 암수 숫자 중 하나는 반드시 입력해야 합니다.'], 422);
+            }
+
+            // 동물 생성 및 활동 로그 기록
+            $animal = Animal::createWithLog($validatedData);
+
+            return response()->json([
+                'success' => true,
+                'message' => '동물이 성공적으로 입고되었습니다.',
+                'animal' => $animal
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['error' => '입력 데이터가 올바르지 않습니다.', 'details' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => '동물 입고 중 오류가 발생했습니다.'], 500);
+        }
+    }
+
+    public function updateProfile(Request $request)
+    {
+        // 인증된 사용자 정보 가져오기
+        $authController = new AuthController();
+        $currentUser = $authController->getCurrentUser();
+
+        if (!$currentUser) {
+            return response()->json(['error' => '인증이 필요합니다.'], 401);
+        }
+
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|max:255',
+                'phone' => 'nullable|string|max:20',
+                'department' => 'nullable|string|max:255',
+                'position' => 'nullable|string|max:255',
+                'current_password' => 'required|string',
+                'new_password' => 'nullable|string|min:6',
+                'confirm_password' => 'nullable|string|min:6'
+            ]);
+
+            // 현재 비밀번호 확인
+            if ($validatedData['current_password'] !== $currentUser->password) {
+                return response()->json(['error' => '현재 비밀번호가 올바르지 않습니다.'], 422);
+            }
+
+            // 새 비밀번호 확인
+            if ($validatedData['new_password'] && $validatedData['new_password'] !== $validatedData['confirm_password']) {
+                return response()->json(['error' => '새 비밀번호와 확인 비밀번호가 일치하지 않습니다.'], 422);
+            }
+
+            // 실제로는 데이터베이스에서 사용자 정보를 업데이트해야 함
+            // 여기서는 시뮬레이션
+            $updateData = [
+                'name' => $validatedData['name'],
+                'email' => $validatedData['email'],
+                'phone' => $validatedData['phone'],
+                'department' => $validatedData['department'],
+                'position' => $validatedData['position']
+            ];
+
+            if ($validatedData['new_password']) {
+                $updateData['password'] = $validatedData['new_password'];
+            }
+
+            return response()->json([
+                'success' => true,
+                'message' => '개인정보가 성공적으로 수정되었습니다.',
+                'user' => $updateData
+            ]);
+
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return response()->json(['error' => '입력 데이터가 올바르지 않습니다.', 'details' => $e->errors()], 422);
+        } catch (\Exception $e) {
+            return response()->json(['error' => '개인정보 수정 중 오류가 발생했습니다.'], 500);
+        }
+    }
+
+    public function getCurrentUser()
+    {
+        $authController = new AuthController();
+        return $authController->getCurrentUser();
+    }
+
+    public function getUnreadMessageCount()
+    {
+        return $this->getMessages()->where('isRead', false)->count();
+    }
+
+    public function getUsers()
+    {
+        return collect([
+            new User(['name' => '양희재', 'role' => 'admin']),
+            new User(['name' => '양희재', 'role' => 'cage_manager']),
+            new User(['name' => '양희재', 'role' => 'ethics_manager']),
+        ]);
+    }
+
+    public function getBuildings()
+    {
+        return collect([
+            new class {
+                public $id = 1;
+                public $name = '동물실 본관';
+                public $rooms;
+                
+                public function __construct() {
+                    $this->rooms = collect([
+                        // 메인 사육실들
+                        $this->createRoom('161', '161 (C57BL/6J 사육실)', 20, 8),
+                        $this->createRoom('162', '162 (BALB/c 사육실)', 20, 8),
+                        $this->createRoom('163', '163 (ICR 사육실)', 20, 0),
+                        $this->createRoom('172', '172 (C57BL/6J 사육실-2)', 20, 8),
+                        $this->createRoom('173', '173 (BALB/c 사육실-2)', 20, 0),
+                        $this->createRoom('174', '174 (ICR 사육실-2)', 20, 0),
+                        $this->createRoom('175', '175 (혼합 사육실)', 20, 0),
+                        
+                        // IVC rack 구역들
+                        $this->createRoom('207', '207 (IVC rack)', 18, 0),
+                        $this->createRoom('208', '208 (IVC rack)', 18, 0),
+                        $this->createRoom('209', '209 (IVC rack)', 18, 0),
+                        
+                        // 격리실
+                        $this->createRoom('isolator', 'Isolator room', 6, 0),
+                    ]);
+                }
+                
+                private function createRoom($id, $name, $totalCages, $usedCages) {
+                    return new class($id, $name, $totalCages, $usedCages) {
+                        public $id;
+                        public $name;
+                        public $total_cages;
+                        public $used_cages;
+                        
+                        public function __construct($id, $name, $totalCages, $usedCages) {
+                            $this->id = $id;
+                            $this->name = $name;
+                            $this->total_cages = $totalCages;
+                            $this->used_cages = $usedCages;
+                        }
+                        
+                        public function getTotalCages() { return $this->total_cages; }
+                        public function getUsedCages() { return $this->used_cages; }
+                        public function getAvailableCages() { return $this->total_cages - $this->used_cages; }
+                    };
+                }
+                
+                public function getTotalCages() { 
+                    return $this->rooms->sum(function($room) {
+                        return $room->getTotalCages();
+                    });
+                }
+                public function getUsedCages() { 
+                    return $this->rooms->sum(function($room) {
+                        return $room->getUsedCages();
+                    });
+                }
+            },
+            new class {
+                public $id = 2;
+                public $name = '동물실 별관';
+                public $rooms;
+                
+                public function __construct() {
+                    $this->rooms = collect([
+                        new class {
+                            public $id = '401';
+                            public $name = '401 (수례실)';
+                            public $total_cages = 0;
+                            public $used_cages = 0;
+                            
+                            public function getTotalCages() { return 0; }
+                            public function getUsedCages() { return 0; }
+                            public function getAvailableCages() { return 0; }
+                        },
+                        new class {
+                            public $id = '402';
+                            public $name = '402 (사료보관)';
+                            public $total_cages = 0;
+                            public $used_cages = 0;
+                            
+                            public function getTotalCages() { return 0; }
+                            public function getUsedCages() { return 0; }
+                            public function getAvailableCages() { return 0; }
+                        },
+                        new class {
+                            public $id = '403';
+                            public $name = '403 (사료보관-2)';
+                            public $total_cages = 0;
+                            public $used_cages = 0;
+                            
+                            public function getTotalCages() { return 0; }
+                            public function getUsedCages() { return 0; }
+                            public function getAvailableCages() { return 0; }
+                        },
+                    ]);
+                }
+                
+                public function getTotalCages() { return 0; }
+                public function getUsedCages() { return 0; }
+            },
+        ]);
+    }
+
+    public function getProjects()
+    {
+        return collect([
+            new class {
+                public $id = 1;
+                public $approvalNumber = 'IACUC-2024-001';
+                public $title = '알츠하이머 질환 모델 마우스의 인지기능 개선 효과 연구';
+                public $status = 'active';
+                public $startDate = '2024-01-01';
+                public $endDate = '2024-12-31';
+                public $expectedAnimalCount = 100;
+                public $strain = 'C57BL/6J';
+                public $researcher = '김연구원';
+                
+                public function isActive() { return true; }
+                public function isCompleted() { return false; }
+                public function getStatusDisplayName() { return '진행중'; }
+            },
+            new class {
+                public $id = 2;
+                public $approvalNumber = 'IACUC-2024-002';
+                public $title = '항암제 부작용 완화를 위한 면역조절 연구';
+                public $status = 'active';
+                public $startDate = '2024-02-01';
+                public $endDate = '2024-11-30';
+                public $expectedAnimalCount = 80;
+                public $strain = 'BALB/c';
+                public $researcher = '이연구원';
+                
+                public function isActive() { return true; }
+                public function isCompleted() { return false; }
+                public function getStatusDisplayName() { return '진행중'; }
+            },
+            new class {
+                public $id = 3;
+                public $approvalNumber = 'IACUC-2024-003';
+                public $title = '당뇨병 치료제 효능 평가 연구';
+                public $status = 'pending';
+                public $startDate = '2024-03-01';
+                public $endDate = '2024-10-31';
+                public $expectedAnimalCount = 60;
+                public $strain = 'ICR';
+                public $researcher = '박연구원';
+                
+                public function isActive() { return false; }
+                public function isCompleted() { return false; }
+                public function getStatusDisplayName() { return '승인대기'; }
+            },
+            new class {
+                public $id = 4;
+                public $approvalNumber = 'IACUC-2023-015';
+                public $title = '심혈관 질환 모델 개발 연구';
+                public $status = 'completed';
+                public $startDate = '2023-06-01';
+                public $endDate = '2023-12-31';
+                public $expectedAnimalCount = 50;
+                public $strain = 'C57BL/6J';
+                public $researcher = '최연구원';
+                
+                public function isActive() { return false; }
+                public function isCompleted() { return true; }
+                public function getStatusDisplayName() { return '완료'; }
+            },
+        ]);
+    }
+
+    public function getMessages()
+    {
+        return collect([
+            new class {
+                public $id = 1;
+                public $from = '윤리 관리자';
+                public $subject = 'IACUC-2024-003 프로젝트 승인 요청';
+                public $content = '당뇨병 치료제 효능 평가 연구 프로젝트의 승인을 요청드립니다.';
+                public $isRead = false;
+                
+                public function getRelativeTime() { return '2시간 전'; }
+            },
+            new class {
+                public $id = 2;
+                public $from = '케이지 관리자';
+                public $subject = '161호실 케이지 배정 완료';
+                public $content = 'IACUC-2024-001 프로젝트를 위한 161호실 케이지 배정이 완료되었습니다.';
+                public $isRead = true;
+                
+                public function getRelativeTime() { return '1일 전'; }
+            },
+            new class {
+                public $id = 3;
+                public $from = '김연구원';
+                public $subject = '동물 상태 보고';
+                public $content = 'C57BL/6J 마우스들의 상태가 양호하며, 정기 검사 결과를 보고드립니다.';
+                public $isRead = false;
+                
+                public function getRelativeTime() { return '3일 전'; }
+            },
+            new class {
+                public $id = 4;
+                public $from = '시스템 관리자';
+                public $subject = '시스템 점검 안내';
+                public $content = '내일 오전 2시-4시 시스템 점검으로 인한 서비스 중단이 예정되어 있습니다.';
+                public $isRead = true;
+                
+                public function getRelativeTime() { return '1주 전'; }
+            },
+        ]);
+    }
+
+    public function getCageDistributionData()
+    {
+        // 총 케이지 수 계산
+        $totalCages = Cage::count();
+        $usedCages = Cage::whereNotNull('assigned_project')->count();
+        $availableCages = Cage::whereNull('assigned_project')->count();
+        
+        // 최근 배분된 케이지들을 created_at 기준으로 내림차순 정렬하여 가져오기
+        $cageDistributions = Cage::with(['rack.room.building', 'project.user', 'animals'])
+            ->whereNotNull('assigned_project')
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->map(function ($cage) {
+                $project = $cage->project;
+                $totalAnimals = $cage->getTotalAnimals();
+                
+                return [
+                    'iacuc_number' => $project ? $project->approval_number : 'N/A',
+                    'project_title' => $project ? $project->title : '프로젝트 없음',
+                    'experiment_manager' => $project && $project->user ? $project->user->name : 'N/A',
+                    'cage_location' => $cage->rack->room->building->name . ' ' . 
+                                     $cage->rack->room->name . ' ' . 
+                                     $cage->rack->name . ' (' . 
+                                     $cage->getPositionString() . ')',
+                    'animal_count' => $totalAnimals . '마리',
+                    'experiment_period' => $project ? 
+                        ($project->start_date ? $project->start_date->format('Y-m-d') : 'N/A') . ' ~ ' . 
+                        ($project->end_date ? $project->end_date->format('Y-m-d') : 'N/A') : 'N/A',
+                    'status' => $project ? $project->getStatusDisplayName() : '알 수 없음',
+                    'status_class' => $this->getStatusClass($project ? $project->status : 'unknown'),
+                    'created_at' => $cage->created_at,
+                    'updated_at' => $cage->updated_at
+                ];
+            });
+
+        return [
+            'totalCages' => $totalCages,
+            'usedCages' => $usedCages,
+            'availableCages' => $availableCages,
+            'maintenanceCages' => 0,
+            'cageDistributions' => $cageDistributions
+        ];
+    }
+
+    private function getStatusClass($status)
+    {
+        return match($status) {
+            'active' => 'status-active',
+            'completed' => 'status-completed',
+            'pending' => 'status-pending',
+            'cancelled' => 'status-cancelled',
+            default => 'status-pending'
+        };
+    }
+}
+                    'id' => '161',
+                    'name' => '161 (C57BL/6J 사육실)',
+                    'totalCages' => 20,
+                    'usedCages' => 20,
+                    'availableCages' => 0,
+                    'usageRate' => 100,
+                    'status' => 'full',
+                    'animals' => [
+                        ['species' => 'C57BL/6J', 'count' => 15, 'cages' => 15],
+                        ['species' => 'BALB/c', 'count' => 5, 'cages' => 5]
+                    ]
+                ],
+                [
+                    'id' => '162',
+                    'name' => '162 (BALB/c 사육실)',
+                    'totalCages' => 20,
+                    'usedCages' => 18,
+                    'availableCages' => 2,
+                    'usageRate' => 90,
+                    'status' => 'high',
+                    'animals' => [
+                        ['species' => 'BALB/c', 'count' => 18, 'cages' => 18]
+                    ]
+                ],
+                [
+                    'id' => '163',
+                    'name' => '163 (ICR 사육실)',
+                    'totalCages' => 20,
+                    'usedCages' => 12,
+                    'availableCages' => 8,
+                    'usageRate' => 60,
+                    'status' => 'medium',
+                    'animals' => [
+                        ['species' => 'ICR', 'count' => 12, 'cages' => 12]
+                    ]
+                ],
+                [
+                    'id' => '172',
+                    'name' => '172 (C57BL/6J 사육실-2)',
+                    'totalCages' => 20,
+                    'usedCages' => 20,
+                    'availableCages' => 0,
+                    'usageRate' => 100,
+                    'status' => 'full',
+                    'animals' => [
+                        ['species' => 'C57BL/6J', 'count' => 20, 'cages' => 20]
+                    ]
+                ],
+                [
+                    'id' => '173',
+                    'name' => '173 (BALB/c 사육실-2)',
+                    'totalCages' => 20,
+                    'usedCages' => 15,
+                    'availableCages' => 5,
+                    'usageRate' => 75,
+                    'status' => 'high',
+                    'animals' => [
+                        ['species' => 'BALB/c', 'count' => 15, 'cages' => 15]
+                    ]
+                ],
+                [
+                    'id' => '174',
+                    'name' => '174 (ICR 사육실-2)',
+                    'totalCages' => 20,
+                    'usedCages' => 8,
+                    'availableCages' => 12,
+                    'usageRate' => 40,
+                    'status' => 'low',
+                    'animals' => [
+                        ['species' => 'ICR', 'count' => 8, 'cages' => 8]
+                    ]
+                ],
+                [
+                    'id' => '175',
+                    'name' => '175 (혼합 사육실)',
+                    'totalCages' => 20,
+                    'usedCages' => 0,
+                    'availableCages' => 20,
+                    'usageRate' => 0,
+                    'status' => 'empty',
+                    'animals' => []
+                ],
+                [
+                    'id' => '207',
+                    'name' => '207 (IVC rack)',
+                    'totalCages' => 18,
+                    'usedCages' => 0,
+                    'availableCages' => 18,
+                    'usageRate' => 0,
+                    'status' => 'empty',
+                    'animals' => []
+                ],
+                [
+                    'id' => '208',
+                    'name' => '208 (IVC rack)',
+                    'totalCages' => 18,
+                    'usedCages' => 0,
+                    'availableCages' => 18,
+                    'usageRate' => 0,
+                    'status' => 'empty',
+                    'animals' => []
+                ],
+                [
+                    'id' => '209',
+                    'name' => '209 (IVC rack)',
+                    'totalCages' => 18,
+                    'usedCages' => 0,
+                    'availableCages' => 18,
+                    'usageRate' => 0,
+                    'status' => 'empty',
+                    'animals' => []
+                ],
+                [
+                    'id' => '210',
+                    'name' => '210 (동물제작실)',
+                    'totalCages' => 15,
+                    'usedCages' => 5,
+                    'availableCages' => 10,
+                    'usageRate' => 33,
+                    'status' => 'low',
+                    'animals' => [
+                        ['species' => 'C57BL/6J', 'count' => 3, 'cages' => 3],
+                        ['species' => 'BALB/c', 'count' => 2, 'cages' => 2]
+                    ]
+                ]
+            ],
+            'speciesDistribution' => [
+                ['species' => 'C57BL/6J', 'count' => 58, 'cages' => 58, 'percentage' => 18.1],
+                ['species' => 'BALB/c', 'count' => 40, 'cages' => 40, 'percentage' => 12.5],
+                ['species' => 'ICR', 'count' => 20, 'cages' => 20, 'percentage' => 6.3],
+                ['species' => '기타', 'count' => 0, 'cages' => 0, 'percentage' => 0]
+            ],
+            'recentActivities' => [
+                ['room' => '161', 'action' => '케이지 할당', 'details' => 'C57BL/6J 마우스 5마리 추가', 'time' => '2시간 전'],
+                ['room' => '162', 'action' => '케이지 해제', 'details' => 'BALB/c 마우스 3마리 이동', 'time' => '4시간 전'],
+                ['room' => '210', 'action' => '케이지 할당', 'details' => '실험용 마우스 2마리 추가', 'time' => '6시간 전'],
+                ['room' => '163', 'action' => '케이지 정리', 'details' => 'ICR 마우스 8마리 정리 완료', 'time' => '1일 전']
+            ],
+            'pendingAssignments' => [
+                [
+                    'approvalNumber' => 'Xx009999',
+                    'projectName' => '테스트 과제1',
+                    'researcher' => '연구책임자1',
+                    'experimenter' => '실험책임자1',
+                    'experimentPeriod' => '25.3.1~25.9.2',
+                    'animalName' => 'C57BL/6NTac',
+                    'requiredCages' => 5,
+                    'status' => 'pending'
+                ],
+                [
+                    'approvalNumber' => 'Xx001111',
+                    'projectName' => '테스트 과제2',
+                    'researcher' => '연구책임자2',
+                    'experimenter' => '실험책임자2',
+                    'experimentPeriod' => '25.4.1~25.10.31',
+                    'animalName' => 'BALB/c',
+                    'requiredCages' => 7,
+                    'status' => 'pending'
+                ],
+                [
+                    'approvalNumber' => 'Xx000888',
+                    'projectName' => '테스트 과제3',
+                    'researcher' => '연구책임자3',
+                    'experimenter' => '실험책임자3',
+                    'experimentPeriod' => '25.5.1~25.11.30',
+                    'animalName' => 'ICR',
+                    'requiredCages' => 3,
+                    'status' => 'pending'
+                ]
+            ],
+            'rackStatus' => [
+                [
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rackName' => '개나리-2',
+                    'totalCageSpace' => '20(5x4)',
+                    'operatingCages' => 10,
+                    'availableCages' => 10,
+                    'animalCount' => 62,
+                    'animalName' => 'C57BL/6NTac',
+                    'newAssignment' => 0
+                ],
+                [
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rackName' => '개나리-5',
+                    'totalCageSpace' => '90(9x10)',
+                    'operatingCages' => 87,
+                    'availableCages' => 3,
+                    'animalCount' => 820,
+                    'animalName' => 'BALB/c',
+                    'newAssignment' => 0
+                ],
+                [
+                    'building' => 'L2',
+                    'room' => '301',
+                    'rackName' => '실험-1',
+                    'totalCageSpace' => '40(8x5)',
+                    'operatingCages' => 25,
+                    'availableCages' => 15,
+                    'animalCount' => 150,
+                    'animalName' => 'ICR',
+                    'newAssignment' => 0
+                ],
+                [
+                    'building' => 'L2',
+                    'room' => '302',
+                    'rackName' => 'IVC-1',
+                    'totalCageSpace' => '18(3x6)',
+                    'operatingCages' => 0,
+                    'availableCages' => 18,
+                    'animalCount' => 0,
+                    'animalName' => '',
+                    'newAssignment' => 0
+                ]
+            ],
+            'cageGridDetails' => [
+                '개나리-2' => [
+                    'layout' => [5, 4], // 가로 5, 세로 4
+                    'cages' => [
+                        ['x' => 1, 'y' => 1, 'animal' => 'C57BL/6NTac', 'count' => 6, 'gender' => '암', 'project' => 'Xx000000', 'selected' => false],
+                        ['x' => 1, 'y' => 2, 'animal' => 'C57BL/6NTac', 'count' => 7, 'gender' => '수', 'project' => 'Xx000000', 'selected' => false],
+                        ['x' => 2, 'y' => 3, 'animal' => 'C57BL/6NTac', 'count' => 5, 'gender' => '암', 'project' => 'Xx000000', 'selected' => false],
+                        ['x' => 3, 'y' => 1, 'animal' => 'C57BL/6NTac', 'count' => 8, 'gender' => '수', 'project' => 'Xx000000', 'selected' => false],
+                        ['x' => 4, 'y' => 2, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 4, 'y' => 3, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 5, 'y' => 1, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 5, 'y' => 4, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false]
+                    ]
+                ],
+                '개나리-5' => [
+                    'layout' => [9, 10], // 가로 9, 세로 10
+                    'cages' => [
+                        ['x' => 2, 'y' => 3, 'animal' => 'BALB/c', 'count' => 10, 'gender' => '암', 'project' => 'Xx000001', 'selected' => false],
+                        ['x' => 3, 'y' => 5, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 4, 'y' => 7, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 6, 'y' => 2, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false],
+                        ['x' => 8, 'y' => 9, 'animal' => '', 'count' => 0, 'gender' => '', 'project' => '', 'selected' => false]
+                    ]
+                ]
+            ]
+        ];
+    }
+
+    public function getRackStatusData()
+    {
+        return [
+            'racks' => [
+                [
+                    'rackName' => '개나리-2',
+                    'building' => 'L2',
+                    'room' => '203',
+                    'totalCageSpace' => '20(5x4)',
+                    'operatingCages' => 10,
+                    'availableCages' => 10,
+                    'animalCount' => 62
+                ],
+                [
+                    'rackName' => '개나리-5',
+                    'building' => 'L2',
+                    'room' => '203',
+                    'totalCageSpace' => '90(9x10)',
+                    'operatingCages' => 87,
+                    'availableCages' => 3,
+                    'animalCount' => 820
+                ],
+                [
+                    'rackName' => 'Just4',
+                    'building' => 'L2',
+                    'room' => '12',
+                    'totalCageSpace' => '20(5x4)',
+                    'operatingCages' => 18,
+                    'availableCages' => 2,
+                    'animalCount' => 12
+                ],
+                [
+                    'rackName' => '표현형-1',
+                    'building' => 'L2',
+                    'room' => 'L2-P11',
+                    'totalCageSpace' => '100(10x10)',
+                    'operatingCages' => 100,
+                    'availableCages' => 0,
+                    'animalCount' => 500
+                ],
+                [
+                    'rackName' => '표현형-2',
+                    'building' => 'L2',
+                    'room' => 'L2-P11',
+                    'totalCageSpace' => '60(6x10)',
+                    'operatingCages' => 60,
+                    'availableCages' => 0,
+                    'animalCount' => 70
+                ],
+                [
+                    'rackName' => 'IVC-1',
+                    'building' => 'L1',
+                    'room' => '207',
+                    'totalCageSpace' => '18(3x6)',
+                    'operatingCages' => 0,
+                    'availableCages' => 18,
+                    'animalCount' => 0
+                ],
+                [
+                    'rackName' => 'IVC-2',
+                    'building' => 'L1',
+                    'room' => '208',
+                    'totalCageSpace' => '18(3x6)',
+                    'operatingCages' => 0,
+                    'availableCages' => 18,
+                    'animalCount' => 0
+                ],
+                [
+                    'rackName' => '사육-1',
+                    'building' => 'L3',
+                    'room' => '401',
+                    'totalCageSpace' => '40(8x5)',
+                    'operatingCages' => 25,
+                    'availableCages' => 15,
+                    'animalCount' => 150
+                ]
+            ]
+        ];
+    }
+
+    public function getApprovalNumberData()
+    {
+        return [
+            'approvals' => [
+                [
+                    'approvalNumber' => 'Xx000000',
+                    'projectName' => '전부처전 주기',
+                    'experimentName' => 'Rfam유전자 Deletion',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-2',
+                    'cageLocation' => '4x5',
+                    'animalCount' => 6,
+                    'animalName' => '',
+                    'experimentPeriod' => '25.1.2~25.12.12',
+                    'experimentLeader' => '개나리',
+                    'experimentParticipants' => '오나리개 구리,나동물',
+                    'managementRecord' => '기록작성/변경'
+                ],
+                [
+                    'approvalNumber' => 'Xx000000',
+                    'projectName' => '',
+                    'experimentName' => 'Rfam유전자 Deletion',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-2',
+                    'cageLocation' => '1x1',
+                    'animalCount' => 7,
+                    'animalName' => '',
+                    'experimentPeriod' => '25.1.2~25.12.12',
+                    'experimentLeader' => '개나리',
+                    'experimentParticipants' => '오나리개 구리,나동물',
+                    'managementRecord' => '기록작성/변경'
+                ],
+                [
+                    'approvalNumber' => 'Xx000002',
+                    'projectName' => '',
+                    'experimentName' => 'Ubxn4유전자 Deletion',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => 'Just4',
+                    'cageLocation' => '4x9',
+                    'animalCount' => 12,
+                    'animalName' => '',
+                    'experimentPeriod' => '24.12.1~25.10.1',
+                    'experimentLeader' => '바둑이',
+                    'experimentParticipants' => '오나리개 구리',
+                    'managementRecord' => '기록작성/변경'
+                ],
+                [
+                    'approvalNumber' => 'Xx000001',
+                    'projectName' => '항암제 부작용 연구',
+                    'experimentName' => 'BALB/c 마우스 면역반응',
+                    'building' => 'L1',
+                    'room' => '204',
+                    'rack' => '개나리-3',
+                    'cageLocation' => '2x3',
+                    'animalCount' => 8,
+                    'animalName' => 'BALB/c',
+                    'experimentPeriod' => '25.2.1~25.11.30',
+                    'experimentLeader' => '개나리',
+                    'experimentParticipants' => '김연구원, 이연구원',
+                    'managementRecord' => '기록작성/변경'
+                ],
+                [
+                    'approvalNumber' => 'Xx000003',
+                    'projectName' => '알츠하이머 연구',
+                    'experimentName' => 'C57BL/6J 인지기능 테스트',
+                    'building' => 'L2',
+                    'room' => '301',
+                    'rack' => '실험-1',
+                    'cageLocation' => '3x2',
+                    'animalCount' => 10,
+                    'animalName' => 'C57BL/6J',
+                    'experimentPeriod' => '25.3.1~25.12.31',
+                    'experimentLeader' => '김연구원',
+                    'experimentParticipants' => '박연구원, 최연구원',
+                    'managementRecord' => '기록작성/변경'
+                ],
+                [
+                    'approvalNumber' => 'Xx000004',
+                    'projectName' => '면역조절 연구',
+                    'experimentName' => 'ICR 마우스 면역세포 분석',
+                    'building' => 'L2',
+                    'room' => '302',
+                    'rack' => 'IVC-1',
+                    'cageLocation' => '2x5',
+                    'animalCount' => 15,
+                    'animalName' => 'ICR',
+                    'experimentPeriod' => '25.1.1~25.6.30',
+                    'experimentLeader' => '박연구원',
+                    'experimentParticipants' => '정연구원',
+                    'managementRecord' => '기록작성/변경'
+                ]
+            ]
+        ];
+    }
+
+    public function getUserCageManagementData()
+    {
+        return [
+            'userCages' => [
+                [
+                    'approvalNumber' => 'Xx009999',
+                    'newAssignment' => '신규. 25.4.3',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-2',
+                    'cageLocation' => '1x3',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx001111',
+                    'newAssignment' => '신규. 25.4.5',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-2',
+                    'cageLocation' => '2x1',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000888',
+                    'newAssignment' => '신규. 25.4.7',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-5',
+                    'cageLocation' => '3x2',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000777',
+                    'newAssignment' => '신규. 25.4.10',
+                    'building' => 'L1',
+                    'room' => '204',
+                    'rack' => '개나리-3',
+                    'cageLocation' => '1x4',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000666',
+                    'newAssignment' => '신규. 25.4.12',
+                    'building' => 'L2',
+                    'room' => '301',
+                    'rack' => '실험-1',
+                    'cageLocation' => '2x3',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000555',
+                    'newAssignment' => '신규. 25.4.15',
+                    'building' => 'L2',
+                    'room' => '302',
+                    'rack' => 'IVC-1',
+                    'cageLocation' => '1x2',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000444',
+                    'newAssignment' => '신규. 25.4.18',
+                    'building' => 'L2',
+                    'room' => '302',
+                    'rack' => 'IVC-2',
+                    'cageLocation' => '2x1',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000333',
+                    'newAssignment' => '신규. 25.4.20',
+                    'building' => 'L3',
+                    'room' => '401',
+                    'rack' => '사육-1',
+                    'cageLocation' => '3x4',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000222',
+                    'newAssignment' => '신규. 25.4.22',
+                    'building' => 'L3',
+                    'room' => '401',
+                    'rack' => '사육-2',
+                    'cageLocation' => '1x5',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000111',
+                    'newAssignment' => '신규. 25.4.25',
+                    'building' => 'L3',
+                    'room' => '402',
+                    'rack' => '사육-3',
+                    'cageLocation' => '2x2',
+                    'animalCount' => '',
+                    'animalName' => '',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ],
+                [
+                    'approvalNumber' => 'Xx000000',
+                    'newAssignment' => '24.11.23',
+                    'building' => 'L1',
+                    'room' => '203',
+                    'rack' => '개나리-5',
+                    'cageLocation' => '1x1',
+                    'animalCount' => '7/6/1',
+                    'animalName' => 'C57BL/6NTac',
+                    'experimentLeader' => '개나리',
+                    'managementRecord' => '케이지 관리기록 보기/입력'
+                ]
+            ]
+        ];
+    }
+
+    /**
+     * 시스템 현황 통계 데이터를 가져옵니다.
+     */
+    public function getSystemStats()
+    {
+        try {
+            return [
+                'buildings' => Building::count(),
+                'rooms' => Room::count(),
+                'racks' => Rack::count(),
+                'cages' => Cage::count(),
+                'animals' => Animal::count(),
+                'users' => User::count(),
+                'projects' => Project::count(),
+                'messages' => Message::count()
+            ];
+        } catch (\Exception $e) {
+            // 데이터베이스 오류 시 기본값 반환
+            return [
+                'buildings' => 0,
+                'rooms' => 0,
+                'racks' => 0,
+                'cages' => 0,
+                'animals' => 0,
+                'users' => 0,
+                'projects' => 0,
+                'messages' => 0
+            ];
+        }
+    }
+
+}
